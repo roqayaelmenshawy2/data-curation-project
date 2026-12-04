@@ -4,6 +4,18 @@ Chris Geier
 Roqaya Elmenshawy
 Stephanie Li
 
+Data Acquisition and Storage
+
+The three raw datasets were acquired from the Chicago Data Portal and cover March 1 through October 31, 2026. The raw CSV files are stored on Box due to their combined file size.
+
+Download Raw Datasets: https://uofi.box.com/s/gnv46ken84j1y1oecbf3112akzv1tsnm
+
+- Crashes: 76,441 records
+- People: 167,374 records
+- Vehicles: 155,584 records
+- Total: 399,399 records
+
+The ZIP file contains all three raw CSV files. Once downloaded, the files should be extracted into the raw_data folder in the project directory.
 
 ## Data Integration
 

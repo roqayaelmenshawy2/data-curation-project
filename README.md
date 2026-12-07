@@ -325,7 +325,7 @@ Another issue came up when we tried to share our generated results through GitHu
 
 ## Reproducing
 
-We set the project up so that someone can rebuild every result from a fresh clone of this repository, starting from the raw data and ending with the final charts. The whole pipeline is automated with Snakemake and runs from a single command. We tested it with Python 3.13.5. Python 3.11 or newer should work, since the download script relies on a feature added in 3.11. The required packages are pinned in [requirements.txt](requirements.txt), and a record of the exact packages installed in our test environment is in [environment.txt](environment.txt).
+We set the project up so that someone can rebuild every result from a fresh clone of this repository, starting from the raw data and ending with the final charts. The entire workflow is automated using Snakemake and runs from a single command after installing the required dependencies. We successfully tested the workflow using Python 3.13.5 and recommend using this version for reproducibility. The required packages and their versions are specified in [requirements.txt](requirements.txt), and a record of the exact packages installed in our test environment is available in [environment.txt](environment.txt).
 
 ### How to run it
 
@@ -335,7 +335,7 @@ Open a terminal and run:
 git clone https://github.com/roqayaelmenshawy2/data-curation-project.git
 cd data-curation-project
 git checkout final-project
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 snakemake --cores 1

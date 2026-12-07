@@ -69,6 +69,8 @@ After cleaning and integration, the final dataset contains 76,441 rows and 64 co
 
 The project separates raw, cleaned, and integrated data to support transparency and reproducibility.
 
+The final integrated dataset is available on [Box](https://uofi.box.com/s/63mr87cpnixhr5rib1qv4ye0f5stntto). Due to GitHub's browser upload size limit, we stored a downloadable copy on Box. The dataset can also be reproduced automatically using our Snakemake workflow, which saves the file as `output/Traffic_Crashes_Integrated_Mar_Oct_2026.csv`.
+
 | Dataset | Raw file (generated under `raw_data/`) | Cleaned file (generated under `cleaned_data/`) | Processing script |
 | --- | --- | --- | --- |
 | Crashes | `Traffic_Crashes_Crashes_2025_2026.csv` | `Crashes_Cleaned_Mar_Oct_2026.csv` | [clean_crashes.py](scripts/clean_crashes.py) |

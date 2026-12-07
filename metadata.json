@@ -1,13 +1,59 @@
 {
-  "@context": "https://www.w3.org/ns/dcat.jsonld",
+  "@context": {
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dct": "http://purl.org/dc/terms/",
+    "vcard": "http://www.w3.org/2006/vcard/ns#",
+    "foaf": "http://xmlns.com/foaf/0.1/"
+  },
   "@type": "dcat:Dataset",
-  "dct:title": "Chicago Traffic Crash Severity: Integrated Crash, People and Vehicle Data",
-  "dct:description": "Crash-level integration of three Chicago Data Portal datasets covering March through October 2026. People and vehicle records are aggregated by CRASH_RECORD_ID and left joined to crash records for descriptive injury analysis.",
+  "dct:title": "Factors Associated with Traffic Crash Severity in Chicago",
+  "dct:description": "An integrated dataset of 76,441 reported Chicago traffic crashes from March 1 through October 31, 2026. The dataset combines crash, people, and vehicle records using CRASH_RECORD_ID to examine associations between crash characteristics and injury involvement.",
   "dct:identifier": "https://github.com/roqayaelmenshawy2/data-curation-project",
-  "dcat:contactPoint": {"@type": "vcard:Kind", "vcard:fn": "IS 477 project team", "vcard:hasURL": {"@id": "https://github.com/roqayaelmenshawy2/data-curation-project"}},
-  "dcat:keyword": ["Chicago", "traffic crashes", "injury severity", "data integration", "road safety"],
-  "dct:temporal": {"@type": "dct:PeriodOfTime", "dcat:startDate": "2026-03-01", "dcat:endDate": "2026-10-31"},
-  "dct:creator": ["Suha Khan", "Chris Geier", "Roqaya Elmenshawy", "Stephanie Li"],
-  "dcat:landingPage": {"@id": "https://github.com/roqayaelmenshawy2/data-curation-project"},
-  "dct:rights": "Source data subject to City of Chicago Data Portal terms; derived dataset license requires team confirmation."
+  "dcat:contactPoint": {
+    "@type": "vcard:Kind",
+    "vcard:fn": "IS 477 Project Team",
+    "vcard:hasURL": {
+      "@id": "https://github.com/roqayaelmenshawy2/data-curation-project"
+    }
+  },
+  "dcat:keyword": [
+    "Chicago",
+    "traffic crashes",
+    "injury severity",
+    "data integration",
+    "data cleaning",
+    "road safety"
+  ],
+  "dct:temporal": {
+    "@type": "dct:PeriodOfTime",
+    "dcat:startDate": "2026-03-01",
+    "dcat:endDate": "2026-10-31"
+  },
+  "dct:creator": [
+    {
+      "@type": "foaf:Person",
+      "foaf:name": "Suha Khan"
+    },
+    {
+      "@type": "foaf:Person",
+      "foaf:name": "Chris Geier"
+    },
+    {
+      "@type": "foaf:Person",
+      "foaf:name": "Roqaya Elmenshawy"
+    },
+    {
+      "@type": "foaf:Person",
+      "foaf:name": "Stephanie Li"
+    }
+  ],
+  "dcat:landingPage": {
+    "@id": "https://github.com/roqayaelmenshawy2/data-curation-project"
+  },
+  "dct:license": {
+    "@type": "dct:LicenseDocument",
+    "dct:title": "City of Chicago Data Portal Terms of Use"
+  },
+  "dct:rights": "The source datasets are subject to the City of Chicago Data Portal Terms of Use. The integrated dataset contains modifications made by the project team and is not an official City of Chicago dataset.",
+  "dct:language": "en"
 }

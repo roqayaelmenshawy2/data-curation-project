@@ -16,6 +16,10 @@ I contributed to data acquisition, data organization, quality assessment, and pr
 ### Suha Khan
 I found the datasets, cleaned the 3 datasets, and integrated them. I also performed a quality assessment on the data. I I retrieved the three datasets using a consistent date range, prepared and tested the individual cleaning scripts, and developed the integration notebook and Python script. I also performed post-integration quality checks and organized the raw datasets on Box. I prepared the Summary, Data Profile, Data Quality, Data Cleaning, Future Work, and Challenges sections of the project report.
 
+### Chris Geier
+
+I helped select our new project topic after we changed datasets and contributed to the status report. For the final project, I wrote the Reproducing and References sections of the report. I checked them against the repository, the Snakemake workflow, and the course requirements, so that the commands, file names, software versions, and data sources matched. I also corrected and updated parts of the README. I tested the workflow from a fresh clone on my own computer and resolved the setup problems that came up. / I reviewed the data quality and cleaning sections of the report. / I helped prepare the final submission.
+
 ## Summary
 
 For our project, we wanted to understand how road conditions, environmental factors, vehicle characteristics, and driver characteristics are associated with traffic crash severity in Chicago. Traffic crashes are a major public safety concern, and understanding the factors associated with injuries can provide useful information for transportation planning and road safety improvements.

@@ -311,5 +311,54 @@ Finally, reproducibility required us to move beyond the original Google Colab no
 Another issue came up when we tried to share our generated results through GitHub. The integrated CSV was too large for the browser uploader, even though the smaller tables and charts could be uploaded normally. Because the integrated file can be regenerated using our workflow, the analysis does not depend on someone manually downloading a copy of that output.
 
 ## Reproducing
+Finally, reproducibility required us to move beyond the original Google Colab notebooks. We converted the integration process into a standalone Python script and tested it locally. The generated outputs were compared with the original integration results to confirm that the script reproduced them successfully. Additional workflow automation is needed to connect the remaining stages of the project.
+
+These challenges highlighted that successful data integration requires more than combining files. It involves understanding the structure of each dataset, identifying quality issues, making appropriate cleaning decisions, and documenting the steps necessary to reproduce the results.
+Reproducing
+
+This project can be reproduced from our GitHub repository (https://github.com/roqayaelmenshawy2/data-curation-project). The workflow is automated with Snakemake, so the full pipeline from raw data to the final analysis outputs runs from a single command.
+
+Environment. The workflow requires Python [version], Snakemake [version], pandas, NumPy, and requests, which can be installed with [pip install -r requirements.txt]. The original acquisition and cleaning code was developed in Google Colab using Python 3.13, pandas 2.2.3, NumPy 2.4.6, and requests 2.32.4. Those notebooks are kept in the repository's notebooks/ folder.
+
+Data acquisition. The three datasets (Traffic Crashes – Crashes, People, and Vehicles) come from the Chicago Data Portal API. Each request filtered for crashes from March 1, 2026 through October 31, 2026 and retrieved records in batches of 50,000. The datasets must use the same date range. Our first integration attempt failed because they covered different periods and shared no crash identifiers. The data was accessed on December 3, 2026. Because the Data Portal is updated over time, a new download may return slightly different records. The raw files (Crashes: 76,441 records, People: 167,374, Vehicles: 155,584, total 399,399) are also preserved in a ZIP file on Box (https://uofi.box.com/s/gnv46ken84j1y1oecbf3112akzv1tsnm). Opening the folder requires UIUC credentials. If the files are extracted into the raw_data/ folder, the workflow can run from them directly. The download step also checks the files against checksums.txt to confirm they match the copies used in our analysis.
+
+Running the workflow. From the repository root, run [snakemake --cores 1]. Snakemake runs these steps in order and reruns a step only when its inputs have changed:
+
+Download. scripts/download_data.py [retrieves / verifies] the three raw datasets in raw_data/.
+Clean. clean_crashes.py, clean_people.py, and clean_vehicles.py apply the cleaning steps described in the Data Cleaning section and write one cleaned CSV per dataset to cleaned_data/.
+Integrate. integrate_data.py aggregates People and Vehicles to the crash level and left joins them to Crashes on CRASH_RECORD_ID. It writes Traffic_Crashes_Integrated_Mar_Oct_2026.csv and a post-integration quality summary, Integration_Data_Quality.csv, to output/.
+Analyze. analyze_data.py writes injury_summary.csv and a CSV table and PNG chart for each of six groupings: road surface, weather, lighting, vehicle type, driver age, and driver action.
+
+Validation. The workflow was run from a fresh clone of the repository and produced the expected integrated dataset of 76,441 rows and 64 columns. The integration script was also tested locally, and its outputs matched the results from the original Colab integration. The integration checks confirm that:
+
+all 76,441 crash records are preserved
+76,286 crashes match across all three datasets
+there are no duplicate or missing crash identifiers
+there are no inconsistent injury counts among the records compared
+
+It also documents 155 crashes without People records, 355 without driver records, and one inconsistent vehicle unit count. Where several categories tied for the most common value, the integration used the first mode returned by pandas. This choice is deterministic for the same input and pandas version.
+
+Limitations. The raw file names still include 2025_2026 from an earlier version of the project, but the files contain only March through October 2026 crashes. The workflow depends on the live Data Portal API, so exact reproduction relies on the preserved raw copies and checksums.
+
+Data use. The data was provided by the City of Chicago and has been modified for use from its original source. The City makes no claims as to the content, accuracy, timeliness, or completeness of the data, and the data is subject to change at any time. It is used at one's own risk.
+
 
 ## References
+Chicago Data Portal. (n.d.). Traffic Crashes – Crashes [Data set]. City of Chicago. https://data.cityofchicago.org/Transportation/Traffic-Crashes-Crashes/85ca-t3if
+
+Chicago Data Portal. (n.d.). Traffic Crashes – People [Data set]. City of Chicago. https://data.cityofchicago.org/Transportation/Traffic-Crashes-People/u6pd-qa9d
+
+Chicago Data Portal. (n.d.). Traffic Crashes – Vehicles [Data set]. City of Chicago. https://data.cityofchicago.org/Transportation/Traffic-Crashes-Vehicles/68nd-jvt3
+
+City of Chicago. (n.d.). Data terms of use. Chicago Data Portal. [URL]
+
+Elmenshawy, R., Geier, C., Khan, S., & Li, S. (2026). Chicago traffic crashes raw datasets, March 1–October 31, 2026 [Data set]. University of Illinois Box. https://uofi.box.com/s/gnv46ken84j1y1oecbf3112akzv1tsnm
+
+Elmenshawy, R., Geier, C., Khan, S., & Li, S. (2026). data-curation-project [Source code]. GitHub. https://github.com/roqayaelmenshawy2/data-curation-project
+
+Harris, C. R., Millman, K. J., van der Walt, S. J., et al. (2020). Array programming with NumPy. Nature, 585, 357–362. https://doi.org/10.1038/s41586-020-2649-2
+
+McKinney, W. (2010). Data structures for statistical computing in Python. In Proceedings of the 9th Python in Science Conference (pp. 56–61). https://doi.org/10.25080/Majora-92bf1922-00a
+
+Mölder, F., Jablonski, K. P., Letcher, B., et al. (2021). Sustainable data analysis with Snakemake. F1000Research, 10, 33. https://doi.org/10.12688/f1000research.29032.2
+

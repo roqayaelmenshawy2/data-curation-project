@@ -6,6 +6,12 @@
 - Chris Geier
 - Roqaya Elmenshawy
 - Stephanie Li
+- 
+## Individual Contributions
+
+### Roqaya Elmenshawy
+
+I contributed to data acquisition, data organization, quality assessment, and project documentation. For the final project, I developed the Snakemake workflow, prepared the software dependencies, created the metadata and data dictionary, and added the analysis script. I tested the complete workflow from a fresh GitHub clone, verified the SHA-256 checksums, and compared the generated results with our findings. I also organized the output files, uploaded the integrated dataset to Box, formatted the final README, and coordinated the final project submission.
 
 ## Summary
 
@@ -311,6 +317,11 @@ Finally, reproducibility required us to move beyond the original Google Colab no
 Another issue came up when we tried to share our generated results through GitHub. The integrated CSV was too large for the browser uploader, even though the smaller tables and charts could be uploaded normally. Because the integrated file can be regenerated using our workflow, the analysis does not depend on someone manually downloading a copy of that output.
 
 ## Reproducing
+
+Our project uses Snakemake to automate the entire workflow from data acquisition through analysis. We successfully tested the complete workflow using Python 3.13.5. The required software dependencies are listed in [requirements.txt](requirements.txt), and a record of the installed packages is available in [environment.txt](environment.txt).
+
+All datasets are accessible through our [shared Box folder](https://uofi.box.com/s/mzlfx8xnymp7of6ui5m4s8jlmvcnubl8). The automated workflow uses the preserved [raw dataset archive](https://uofi.box.com/s/2jcjhefa5sg234kzdbxh44dfb8nuuhnt) to ensure consistent results.
+
 Finally, reproducibility required us to move beyond the original Google Colab notebooks. We converted the integration process into a standalone Python script and tested it locally. The generated outputs were compared with the original integration results to confirm that the script reproduced them successfully. Additional workflow automation is needed to connect the remaining stages of the project.
 
 These challenges highlighted that successful data integration requires more than combining files. It involves understanding the structure of each dataset, identifying quality issues, making appropriate cleaning decisions, and documenting the steps necessary to reproduce the results.
@@ -402,7 +413,7 @@ Chicago Data Portal. (n.d.). *Traffic Crashes – People* [Data set]. City of Ch
 
 Chicago Data Portal. (n.d.). *Traffic Crashes – Vehicles* [Data set]. City of Chicago. https://data.cityofchicago.org/Transportation/Traffic-Crashes-Vehicles/68nd-jvt3 (accessed December 3, 2026)
 
-City of Chicago. (n.d.). *Data terms of use*. Chicago Data Portal. [URL] https://www.chicago.gov/city/en/narr/foia/data_disclaimer.html
+City of Chicago. (n.d.). *Data terms of use*. Chicago Data Portal. https://www.chicago.gov/city/en/narr/foia/data_disclaimer.html
 
 Elmenshawy, R., Geier, C., Khan, S., & Li, S. (2026). *Chicago traffic crashes raw datasets, March 1–October 31, 2026* [Data set]. University of Illinois Box. https://uofi.box.com/s/2jcjhefa5sg234kzdbxh44dfb8nuuhnt
 
@@ -420,9 +431,10 @@ McKinney, W. (2010). Data structures for statistical computing in Python. In *Pr
 
 Mölder, F., Jablonski, K. P., Letcher, B., et al. (2021). Sustainable data analysis with Snakemake. *F1000Research, 10*, 33. https://doi.org/10.12688/f1000research.29032.2
 
-Python Software Foundation. (n.d.). *Python* (Version 3.11) [Computer software]. https://www.python.org/
+Python Software Foundation. (n.d.). *Python* (Version 3.13.5) [Computer software]. https://www.python.org/
 
 Reitz, K. (n.d.). *Requests: HTTP for humans* (Version 2.32.5) [Computer software]. https://requests.readthedocs.io/
 
 The pandas development team. (2024). *pandas-dev/pandas: Pandas* (Version 2.2.3) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.3509134
 
+Google. (n.d.). *Google Colaboratory* [Computer software]. https://colab.research.google.com/

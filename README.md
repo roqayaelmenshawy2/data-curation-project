@@ -6,7 +6,7 @@
 - Chris Geier
 - Roqaya Elmenshawy
 - Stephanie Li
-- 
+
 ## Individual Contributions
 
 ### Roqaya Elmenshawy

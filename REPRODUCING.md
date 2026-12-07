@@ -1,6 +1,6 @@
 ## Reproducing
 
-Use Python 3.11 and run the following commands in a terminal:
+Use Python 3.13.5 and run the following commands in a terminal:
 
 ```bash
 git clone https://github.com/roqayaelmenshawy2/data-curation-project.git

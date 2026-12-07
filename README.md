@@ -2,7 +2,7 @@
 
 ## Contributors
 
-- Suha Khan
+- Suha Khan 
 - Chris Geier
 - Roqaya Elmenshawy
 - Stephanie Li
@@ -12,6 +12,9 @@
 ### Roqaya Elmenshawy
 
 I contributed to data acquisition, data organization, quality assessment, and project documentation. For the final project, I developed the Snakemake workflow, prepared the software dependencies, created the metadata and data dictionary, and added the analysis script. I tested the complete workflow from a fresh GitHub clone, verified the SHA-256 checksums, and compared the generated results with our findings. I also organized the output files, uploaded the integrated dataset to Box, formatted the final README, and coordinated the final project submission.
+
+### Suha Khan
+I found the datasets, cleaned the 3 datasets, and integrated them. I also performed a quality assessment on the data. I I retrieved the three datasets using a consistent date range, prepared and tested the individual cleaning scripts, and developed the integration notebook and Python script. I also performed post-integration quality checks and organized the raw datasets on Box. I prepared the Summary, Data Profile, Data Quality, Data Cleaning, Future Work, and Challenges sections of the project report.
 
 ## Summary
 

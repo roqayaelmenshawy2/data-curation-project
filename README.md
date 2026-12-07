@@ -85,6 +85,10 @@ Although the datasets are publicly available, responsible data handling remains 
 
 The datasets may also contain reporting errors, missing information, and inconsistencies. Therefore, the results should be interpreted as patterns within reported traffic crashes rather than definitive evidence of causal relationships. The applicable Chicago Data Portal terms of use must also be followed when distributing and using the data.
 
+### Licensing
+
+The original software and scripts developed for this project are licensed under the [MIT License](LICENSE). The source datasets remain subject to the City of Chicago Data Portal Terms of Use. The MIT License applies to our project code, not the original datasets.
+
 ## Data Quality
 
 Data quality assessment was an important part of our project because the three datasets were collected and organized at different levels. Before combining the datasets, we examined their structure, shared identifiers, date ranges, and missing information to determine whether integration was feasible. After integration, we performed additional checks to evaluate the quality of the resulting dataset. Our assessment focused on four dimensions: accuracy, completeness, timeliness, and consistency.

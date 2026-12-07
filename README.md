@@ -325,44 +325,11 @@ Another issue came up when we tried to share our generated results through GitHu
 
 ## Reproducing
 
-Our project uses Snakemake to automate the entire workflow from data acquisition through analysis. We successfully tested the complete workflow using Python 3.13.5. The required software dependencies are listed in [requirements.txt](requirements.txt), and a record of the installed packages is available in [environment.txt](environment.txt).
+We set the project up so that someone can rebuild every result from a fresh clone of this repository, starting from the raw data and ending with the final charts. The whole pipeline is automated with Snakemake and runs from a single command. We tested it with Python 3.13.5. Python 3.11 or newer should work, since the download script relies on a feature added in 3.11. The required packages are pinned in [requirements.txt](requirements.txt), and a record of the exact packages installed in our test environment is in [environment.txt](environment.txt).
 
-All datasets are accessible through our [shared Box folder](https://uofi.box.com/s/mzlfx8xnymp7of6ui5m4s8jlmvcnubl8). The automated workflow uses the preserved [raw dataset archive](https://uofi.box.com/s/2jcjhefa5sg234kzdbxh44dfb8nuuhnt) to ensure consistent results.
+### How to run it
 
-Finally, reproducibility required us to move beyond the original Google Colab notebooks. We converted the integration process into a standalone Python script and tested it locally. The generated outputs were compared with the original integration results to confirm that the script reproduced them successfully. Additional workflow automation is needed to connect the remaining stages of the project.
-
-These challenges highlighted that successful data integration requires more than combining files. It involves understanding the structure of each dataset, identifying quality issues, making appropriate cleaning decisions, and documenting the steps necessary to reproduce the results.
-Reproducing
-
-This project can be reproduced from our GitHub repository (https://github.com/roqayaelmenshawy2/data-curation-project). The workflow is automated with Snakemake, so the full pipeline from raw data to the final analysis outputs runs from a single command.
-
-Environment. The workflow requires Python [version], Snakemake [version], pandas, NumPy, and requests, which can be installed with [pip install -r requirements.txt]. The original acquisition and cleaning code was developed in Google Colab using Python 3.13, pandas 2.2.3, NumPy 2.4.6, and requests 2.32.4. Those notebooks are kept in the repository's notebooks/ folder.
-
-Data acquisition. The three datasets (Traffic Crashes – Crashes, People, and Vehicles) come from the Chicago Data Portal API. Each request filtered for crashes from March 1, 2026 through October 31, 2026 and retrieved records in batches of 50,000. The datasets must use the same date range. Our first integration attempt failed because they covered different periods and shared no crash identifiers. The data was accessed on December 3, 2026. Because the Data Portal is updated over time, a new download may return slightly different records. The raw files (Crashes: 76,441 records, People: 167,374, Vehicles: 155,584, total 399,399) are also preserved in a ZIP file on Box (https://uofi.box.com/s/gnv46ken84j1y1oecbf3112akzv1tsnm). Opening the folder requires UIUC credentials. If the files are extracted into the raw_data/ folder, the workflow can run from them directly. The download step also checks the files against checksums.txt to confirm they match the copies used in our analysis.
-
-Running the workflow. From the repository root, run [snakemake --cores 1]. Snakemake runs these steps in order and reruns a step only when its inputs have changed:
-
-Download. scripts/download_data.py [retrieves / verifies] the three raw datasets in raw_data/.
-Clean. clean_crashes.py, clean_people.py, and clean_vehicles.py apply the cleaning steps described in the Data Cleaning section and write one cleaned CSV per dataset to cleaned_data/.
-Integrate. integrate_data.py aggregates People and Vehicles to the crash level and left joins them to Crashes on CRASH_RECORD_ID. It writes Traffic_Crashes_Integrated_Mar_Oct_2026.csv and a post-integration quality summary, Integration_Data_Quality.csv, to output/.
-Analyze. analyze_data.py writes injury_summary.csv and a CSV table and PNG chart for each of six groupings: road surface, weather, lighting, vehicle type, driver age, and driver action.
-
-Validation. The workflow was run from a fresh clone of the repository and produced the expected integrated dataset of 76,441 rows and 64 columns. The integration script was also tested locally, and its outputs matched the results from the original Colab integration. The integration checks confirm that:
-
-all 76,441 crash records are preserved
-76,286 crashes match across all three datasets
-there are no duplicate or missing crash identifiers
-there are no inconsistent injury counts among the records compared
-
-It also documents 155 crashes without People records, 355 without driver records, and one inconsistent vehicle unit count. Where several categories tied for the most common value, the integration used the first mode returned by pandas. This choice is deterministic for the same input and pandas version.
-
-Limitations. The raw file names still include 2025_2026 from an earlier version of the project, but the files contain only March through October 2026 crashes. The workflow depends on the live Data Portal API, so exact reproduction relies on the preserved raw copies and checksums.
-
-Data use. The data was provided by the City of Chicago and has been modified for use from its original source. The City makes no claims as to the content, accuracy, timeliness, or completeness of the data, and the data is subject to change at any time. It is used at one's own risk.
-
-### Steps
-
-Run these commands in a terminal:
+Open a terminal and run:
 
 ```bash
 git clone https://github.com/roqayaelmenshawy2/data-curation-project.git
@@ -374,39 +341,41 @@ python -m pip install -r requirements.txt
 snakemake --cores 1
 ```
 
-On Windows PowerShell, activate the environment with `.venv\Scripts\Activate.ps1` instead of the `source` line. If PowerShell blocks the script, run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` first.
+On Windows PowerShell, use `.venv\Scripts\Activate.ps1` in place of the `source` line. If PowerShell refuses to run the script, enter `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` first and then try again. No other manual steps are needed.
 
-### What the workflow does
+### What happens when you run it
 
-The [Snakefile](Snakefile) runs these steps in order and skips any step whose inputs have not changed:
+Snakemake runs four stages in order. If you run it a second time, it skips any stage whose inputs have not changed.
 
-| Step | Script | Output |
+| Stage | Script | What it produces |
 | --- | --- | --- |
-| 1. Download and verify | [download_data.py](scripts/download_data.py) | Downloads the raw datasets from [Box](https://uofi.box.com/s/2jcjhefa5sg234kzdbxh44dfb8nuuhnt), extracts them to `raw_data/`, and checks each file's SHA-256 hash against [checksums.txt](checksums.txt) |
-| 2. Clean | [clean_crashes.py](scripts/clean_crashes.py), [clean_people.py](scripts/clean_people.py), [clean_vehicles.py](scripts/clean_vehicles.py) | One cleaned CSV per dataset in `cleaned_data/` |
-| 3. Integrate | [integrate_data.py](scripts/integrate_data.py) | `output/Traffic_Crashes_Integrated_Mar_Oct_2026.csv` and `output/Integration_Data_Quality.csv` |
-| 4. Analyze | [analyze_data.py](scripts/analyze_data.py) | `output/injury_summary.csv`, plus a CSV table and PNG chart for each of six groupings: road surface, weather, lighting, vehicle type, driver age, and driver action |
+| 1. Download and verify | [download_data.py](scripts/download_data.py) | Downloads the preserved raw archive from [Box](https://uofi.box.com/s/2jcjhefa5sg234kzdbxh44dfb8nuuhnt), extracts it into `raw_data/`, and checks every file against the SHA-256 hashes in [checksums.txt](checksums.txt) |
+| 2. Clean | [clean_crashes.py](scripts/clean_crashes.py), [clean_people.py](scripts/clean_people.py), [clean_vehicles.py](scripts/clean_vehicles.py) | One cleaned CSV for each dataset in `cleaned_data/` |
+| 3. Integrate | [integrate_data.py](scripts/integrate_data.py) | `output/Traffic_Crashes_Integrated_Mar_Oct_2026.csv` and the quality summary `output/Integration_Data_Quality.csv` |
+| 4. Analyze | [analyze_data.py](scripts/analyze_data.py) | `output/injury_summary.csv`, plus a table (CSV) and a chart (PNG) for road surface, weather, lighting, vehicle type, driver age, and driver action |
 
-The raw files keep the names `Traffic_Crashes_*_2025_2026.csv` from an earlier version of the project, but they contain only March 1 through October 31, 2026 crashes.
+### What you should see
 
-### Expected results
-
+- The download stage prints `MATCH` for all three raw files and stops with an error if any checksum is wrong.
 - The integrated dataset has 76,441 rows and 64 columns.
-- 76,286 crashes match across all three datasets, and there are no duplicate or missing crash identifiers.
-- The analysis reports 76,286 crashes with known injury outcomes, of which 13,487 involved at least one injury (17.68%).
-- The download step prints `MATCH` for all three raw files. It stops with an error if a checksum does not match.
+- 76,286 crashes match across all three datasets, and there are no duplicate or missing crash IDs.
+- The analysis reports 13,487 of 76,286 crashes with a known injury outcome involving at least one injury (17.68%).
 
-We tested the full workflow from a fresh GitHub clone on December 6, 2026. All seven workflow jobs finished successfully, and the outputs matched the results reported here, apart from rounding.
+We tested the full workflow from a fresh clone of the repository on December 6, 2026. All seven Snakemake jobs completed, the checksums matched, and the results agreed with the findings in this report apart from rounding.
 
-### Notes on data and software
+### About the data and the original code
 
-- **Original acquisition.** We first retrieved the data from the Chicago Data Portal API (March 1 through October 31, 2026, in batches of 50,000 records, accessed December 3, 2026). The code is in the [notebooks](notebooks/) folder. Because the Portal is updated over time, a new API download could return slightly different records. The workflow therefore uses the preserved copies on Box, which the checksums verify.
-- **Integrated dataset.** The integrated CSV is regenerated by the workflow. A copy is also available on [Box](https://uofi.box.com/s/63mr87cpnixhr5rib1qv4ye0f5stntto) because the file is too large for GitHub's browser upload.
-- **Dependencies.** Versions are pinned in [requirements.txt](requirements.txt): pandas 2.2.3, NumPy 2.2.6, matplotlib 3.10.8, requests 2.32.5, and Snakemake 9.6.2. The original Colab notebooks used Python 3.13, pandas 2.2.3, NumPy 2.4.6, and requests 2.32.4.
-- **Other documentation.** See [metadata.json](metadata.json) (DCAT metadata) and [data_dictionary.md](data_dictionary.md) (variable definitions).
-- **Licenses.** Our code is under the [MIT License](LICENSE). The source data remains subject to the City of Chicago Data Portal Terms of Use.
+We first collected the data from the Chicago Data Portal API, using records from March 1 through October 31, 2026 in batches of 50,000, on December 3, 2026. That code is in the [notebooks](notebooks/) folder, and it was written in Google Colab with Python 3.13, pandas 2.2.3, NumPy 2.4.6, and requests 2.32.4. Because the Portal is updated over time, downloading again later could give slightly different records. For that reason the workflow uses the preserved copies on Box, and the checksums confirm they have not changed. The raw archive holds 399,399 records in total: 76,441 crashes, 167,374 people, and 155,584 vehicles.
 
-### Data disclaimer
+All of our datasets are available in a [shared Box folder](https://uofi.box.com/s/mzlfx8xnymp7of6ui5m4s8jlmvcnubl8). The integrated dataset is regenerated by the workflow, and a copy is also on [Box](https://uofi.box.com/s/63mr87cpnixhr5rib1qv4ye0f5stntto) because the file is too large to upload to GitHub through the browser.
+
+The raw files are still named `Traffic_Crashes_*_2025_2026.csv` from an earlier version of the project. They contain only March through October 2026 crashes.
+
+Other documentation in the repository includes [metadata.json](metadata.json) (machine-readable DCAT metadata) and [data_dictionary.md](data_dictionary.md) (definitions for each variable).
+
+### Licenses and data use
+
+Our code is released under the [MIT License](LICENSE). The source data stays under the City of Chicago Data Portal Terms of Use, and the MIT License applies only to our own code.
 
 This project uses data that has been modified for use from its original source, www.cityofchicago.org, the official website of the City of Chicago. The City of Chicago makes no claims as to the content, accuracy, timeliness, or completeness of the data provided here. The data is subject to change at any time. It is understood that the data is being used at one's own risk.
 
@@ -430,6 +399,8 @@ Elmenshawy, R., Geier, C., Khan, S., & Li, S. (2026). *Factors associated with t
 
 Elmenshawy, R., Geier, C., Khan, S., & Li, S. (2026). *data-curation-project* [Computer software]. GitHub. https://github.com/roqayaelmenshawy2/data-curation-project
 
+Google. (n.d.). *Google Colaboratory* [Computer software]. https://colab.research.google.com/
+
 Harris, C. R., Millman, K. J., van der Walt, S. J., et al. (2020). Array programming with NumPy. *Nature, 585*, 357–362. https://doi.org/10.1038/s41586-020-2649-2
 
 Hunter, J. D. (2007). Matplotlib: A 2D graphics environment. *Computing in Science & Engineering, 9*(3), 90–95. https://doi.org/10.1109/MCSE.2007.55
@@ -443,5 +414,3 @@ Python Software Foundation. (n.d.). *Python* (Version 3.13.5) [Computer software
 Reitz, K. (n.d.). *Requests: HTTP for humans* (Version 2.32.5) [Computer software]. https://requests.readthedocs.io/
 
 The pandas development team. (2024). *pandas-dev/pandas: Pandas* (Version 2.2.3) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.3509134
-
-Google. (n.d.). *Google Colaboratory* [Computer software]. https://colab.research.google.com/

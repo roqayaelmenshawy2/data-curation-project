@@ -20,6 +20,10 @@ I found the datasets, cleaned the 3 datasets, and integrated them. I also perfor
 
 I helped select our new project topic after we changed datasets and contributed to the status report. For the final project, I wrote the Reproducing and References sections of the report. I checked them against the repository, the Snakemake workflow, and the course requirements, so that the commands, file names, software versions, and data sources matched. I also corrected and updated parts of the README. I tested the workflow from a fresh clone on my own computer and resolved the setup problems that came up. I reviewed the data quality and cleaning sections of the report. I helped prepare the final submission.
 
+### Stephanie Li
+
+Stephanie contributed to the data analysis and visualization portions of the project. She created visualizations to help communicate the relationships between traffic crash characteristics and injury involvement. She also contributed to interpreting the results and preparing the findings for the final project report.
+
 ## Summary
 
 For our project, we wanted to understand how road conditions, environmental factors, vehicle characteristics, and driver characteristics are associated with traffic crash severity in Chicago. Traffic crashes are a major public safety concern, and understanding the factors associated with injuries can provide useful information for transportation planning and road safety improvements.
